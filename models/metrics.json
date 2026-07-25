@@ -1,0 +1,37 @@
+{
+  "dataset": "How Couples Meet and Stay Together (HCMST) 2009, waves through 2015",
+  "source_url": "https://data.stanford.edu/hcmst",
+  "target": "observed breakup by wave 5",
+  "rows_total": 2669,
+  "rows_train": 2001,
+  "rows_test": 668,
+  "positive_rate": 0.1885,
+  "roc_auc": 0.8781,
+  "pr_auc": 0.6384,
+  "brier_score": 0.1,
+  "accuracy_at_0_5": 0.8563,
+  "expected_calibration_error": 0.0201,
+  "calibrated": true,
+  "calibration_method": "isotonic, 5-fold CV",
+  "random_state": 42,
+  "features": [
+    "age",
+    "gender",
+    "relationship_years",
+    "relationship_quality",
+    "married",
+    "cohabiting",
+    "parental_approval",
+    "age_difference",
+    "education_years",
+    "partner_education_years",
+    "income_level",
+    "children",
+    "met_online"
+  ],
+  "limitations": [
+    "Наблюдательные данные из США не доказывают причинность и могут плохо переноситься на другие страны.",
+    "Целевая переменная — расставание к 2015 году; горизонт 10 лет является экстраполяцией.",
+    "Модель не предназначена для жизненно важных решений и не заменяет психолога."
+  ]
+}

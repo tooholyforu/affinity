@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/
+*.pyc
+.DS_Store
+affinity.sqlite3
+.affinity-server.log
+_to_delete/
+data/
