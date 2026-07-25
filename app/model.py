@@ -176,7 +176,7 @@ def predict(payload: PredictionRequest) -> dict:
         "scenario_gain_10y": gain,
         "observed_breakup_risk_6y": round(scenario_breakup * 100),
         "model": "HCMST MLPClassifier (32×16)",
-        "probability_calibration": "isotonic" if CALIBRATED else "prior-shift (Elkan 2001)",
+        "probability_calibration": metrics.get("calibration_method", "calibrated") if CALIBRATED else "prior-shift (Elkan 2001)",
         "test_roc_auc": metrics["roc_auc"],
         "disclaimer": "Сервис показывает корреляцию на основе похожих пар, а не прямую причинно-следственную связь. Это текущая траектория, если ничего не менять, а не приговор.",
         "relationship_profile": relationship_profile(payload),

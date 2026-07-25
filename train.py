@@ -109,7 +109,7 @@ def train() -> None:
         batch_size=64, learning_rate_init=0.001, max_iter=500, early_stopping=True,
         validation_fraction=0.18, n_iter_no_change=35, random_state=42,
     )
-    model = CalibratedClassifierCV(estimator=base_model, method="isotonic", cv=5)
+    model = CalibratedClassifierCV(estimator=base_model, method="sigmoid", cv=5)
     pipeline = Pipeline([("preprocess", preprocess), ("model", model)])
     pipeline.fit(x_train, y_train)
     probability = pipeline.predict_proba(x_test)[:, 1]
@@ -127,7 +127,7 @@ def train() -> None:
         "accuracy_at_0_5": round(float(accuracy_score(y_test, prediction)), 4),
         "expected_calibration_error": round(expected_calibration_error(y_test.to_numpy(), probability), 4),
         "calibrated": True,
-        "calibration_method": "isotonic, 5-fold CV",
+        "calibration_method": "sigmoid (Platt), 5-fold CV",
         "random_state": 42,
         "features": FEATURES,
         "limitations": [

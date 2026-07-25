@@ -82,7 +82,11 @@ def test_relationship_profile_is_deterministic_and_has_five_dimensions():
 
 def test_probabilities_are_prior_corrected():
     result = client.post("/api/predict", json=PAYLOAD).json()
-    assert result["probability_calibration"] in ("prior-shift (Elkan 2001)", "isotonic")
+    assert result["probability_calibration"]
+    reference = client.post("/api/predict", json={**PAYLOAD, "relationship_quality": 2}).json()
+    assert reference["observed_breakup_risk_6y"] != client.post(
+        "/api/predict", json={**PAYLOAD, "relationship_quality": 4}
+    ).json()["observed_breakup_risk_6y"]
     happy = {**PAYLOAD, "relationship_quality": 5, "married": True, "relationship_years": 8}
     happy_result = client.post("/api/predict", json=happy).json()
     assert happy_result["observed_breakup_risk_6y"] <= 35
